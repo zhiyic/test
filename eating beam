@@ -1,0 +1,53 @@
+import pygame
+import random
+import sys
+
+# Initialize Pygame
+pygame.init()
+
+# Screen settings
+WIDTH, HEIGHT = 600, 400
+win = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Eat the Beam Game")
+
+# Colors
+WHITE = (255, 255, 255)
+RED = (255, 100, 100)
+GREEN = (100, 255, 100)
+BLACK = (0, 0, 0)
+
+# Player
+player_radius = 15
+player_x, player_y = WIDTH // 2, HEIGHT // 2
+player_speed = 5
+
+# Beam (food)
+beam_size = 10
+beam_x = random.randint(0, WIDTH - beam_size)
+beam_y = random.randint(0, HEIGHT - beam_size)
+
+# Score
+score = 0
+font = pygame.font.SysFont(None, 36)
+
+clock = pygame.time.Clock()
+
+def draw_game():
+    win.fill(WHITE)
+    # Draw player
+    pygame.draw.circle(win, RED, (player_x, player_y), player_radius)
+    # Draw beam
+    pygame.draw.rect(win, GREEN, (beam_x, beam_y, beam_size, beam_size))
+    # Draw score
+    text = font.render(f"Score: {score}", True, BLACK)
+    win.blit(text, (10, 10))
+    pygame.display.update()
+
+# Game loop
+running = True
+global beam_x, beam_y
+while running:
+    clock.tick(60)  # 60 FPS
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            runnin
